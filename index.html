@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Fighter - Ultimate Combat Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <h1 class="game-title">STICKMAN FIGHTER</h1>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text">Loading Epic Combat...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div class="main-menu" id="mainMenu" style="display: none;">
+        <div class="menu-background"></div>
+        <div class="menu-content">
+            <h1 class="game-title glow">STICKMAN FIGHTER</h1>
+            <h2 class="subtitle">Ultimate Combat Arena</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" id="startBtn">START GAME</button>
+                <button class="menu-btn" id="tutorialBtn">TUTORIAL</button>
+                <button class="menu-btn" id="settingsBtn">SETTINGS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="ui-overlay">
+            <!-- Enhanced Top UI -->
+            <div class="top-bar">
+                <div class="player-section">
+                    <div class="character-portrait player-portrait"></div>
+                    <div class="player-info">
+                        <div class="health-label">PLAYER</div>
+                        <div class="health-bar-container">
+                            <div class="health-bar">
+                                <div class="health-fill player-health" id="playerHealth"></div>
+                            </div>
+                            <div class="health-text"><span id="playerHealthText">100</span>/100</div>
+                        </div>
+                        <div class="combo-meter">
+                            <div class="combo-label">COMBO</div>
+                            <div class="combo-count" id="comboCount">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="center-info">
+                    <div class="score-display">
+                        <div class="score-label">SCORE</div>
+                        <div class="score-value" id="score">0</div>
+                    </div>
+                    <div class="wave-display">
+                        <div class="wave-label">WAVE</div>
+                        <div class="wave-value" id="wave">1</div>
+                    </div>
+                    <div class="time-display">
+                        <div class="time-label">TIME</div>
+                        <div class="time-value" id="timeValue">0:00</div>
+                    </div>
+                </div>
+                
+                <div class="enemy-section">
+                    <div class="enemy-info">
+                        <div class="health-label">ENEMY</div>
+                        <div class="health-bar-container">
+                            <div class="health-bar">
+                                <div class="health-fill enemy-health" id="enemyHealth"></div>
+                            </div>
+                            <div class="health-text"><span id="enemyHealthText">100</span>/100</div>
+                        </div>
+                        <div class="enemy-type" id="enemyType">BASIC</div>
+                    </div>
+                    <div class="character-portrait enemy-portrait"></div>
+                </div>
+            </div>
+
+            <!-- Special Abilities UI -->
+            <div class="abilities-bar">
+                <div class="ability-slot" id="punchAbility">
+                    <div class="ability-icon">👊</div>
+                    <div class="ability-key">SPACE</div>
+                    <div class="ability-cooldown" id="punchCooldown"></div>
+                </div>
+                <div class="ability-slot" id="kickAbility">
+                    <div class="ability-icon">🦵</div>
+                    <div class="ability-key">SHIFT</div>
+                    <div class="ability-cooldown" id="kickCooldown"></div>
+                </div>
+                <div class="ability-slot" id="specialAbility">
+                    <div class="ability-icon">⚡</div>
+                    <div class="ability-key">Q</div>
+                    <div class="ability-cooldown" id="specialCooldown"></div>
+                </div>
+                <div class="ability-slot" id="ultimateAbility">
+                    <div class="ability-icon">💥</div>
+                    <div class="ability-key">E</div>
+                    <div class="ability-cooldown" id="ultimateCooldown"></div>
+                </div>
+            </div>
+
+            <!-- Power-ups Display -->
+            <div class="powerups-display" id="powerupsDisplay"></div>
+
+            <!-- Game Over Screen -->
+            <div class="game-over" id="gameOver" style="display: none;">
+                <div class="game-over-content">
+                    <h2 id="gameOverText">VICTORY!</h2>
+                    <div class="final-stats">
+                        <div class="stat">
+                            <span class="stat-label">Final Score:</span>
+                            <span class="stat-value" id="finalScore">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Enemies Defeated:</span>
+                            <span class="stat-value" id="enemiesDefeated">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Max Combo:</span>
+                            <span class="stat-value" id="maxCombo">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Time Survived:</span>
+                            <span class="stat-value" id="timeSurvived">0:00</span>
+                        </div>
+                    </div>
+                    <div class="game-over-buttons">
+                        <button class="menu-btn" id="restartBtn">PLAY AGAIN</button>
+                        <button class="menu-btn" id="mainMenuBtn">MAIN MENU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="1400" height="700"></canvas>
+
+        <!-- Enhanced Controls -->
+        <div class="controls-panel">
+            <div class="controls-tab" id="controlsTab">
+                <div class="tab-icon">⌨️</div>
+            </div>
+            <div class="controls-content" id="controlsContent">
+                <h3>COMBAT CONTROLS</h3>
+                <div class="control-group">
+                    <div class="control-item">
+                        <span class="key">A/D</span>
+                        <span class="action">Move Left/Right</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">W</span>
+                        <span class="action">Jump / Double Jump</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">S</span>
+                        <span class="action">Crouch / Block</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">SPACE</span>
+                        <span class="action">Quick Punch</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">SHIFT</span>
+                        <span class="action">Power Kick</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">Q</span>
+                        <span class="action">Special Attack</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">E</span>
+                        <span class="action">Ultimate Move</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">R</span>
+                        <span class="action">Dash Attack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+Lzw2UnBjtry+/CYysEIF+6+O2LNAcWa6z08Y1JDwNI" type="audio/wav">
+    </audio>
+    
+    <script src="game.js"></script>
+</body>
+</html>
